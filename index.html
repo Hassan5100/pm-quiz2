@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Project Management Quiz</title>
+
+<style>
+body { font-family: Arial; margin: 25px; }
+.card { border: 1px solid #ccc; border-radius: 10px; padding: 15px; margin-bottom: 15px; }
+.q { font-weight: bold; margin-bottom: 10px; }
+button { display:block; margin:5px 0; padding:8px; border-radius:8px; border:1px solid #aaa; cursor:pointer; }
+.correct { background:#d4edda; border-color:green; }
+.wrong { background:#f8d7da; border-color:red; }
+.feedback { margin-top:10px; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<h1>Project Management Quiz / Chapter 2</h1>
+<h2>حمود لديكم لا خوف عليكم</h2>
+<div id="app"></div>
+
+<script>
+
+const QUESTIONS = [
+
+
+{
+  text: "A strategic perspective on project management might ask all of the following questions pertaining to organizational setting prior to undertaking a project EXCEPT:",
+  choices: {
+    A: "What is our corporate culture?",
+    B: "Does this project support the company vision?",
+    C: "Do we have established reporting relationships?",
+    D: "Can we complete the project on time?"
+  },
+  correct: "D"
+},
+
+{
+  text: "All of the following are considered as three of the most important contextual issues impacting project management EXCEPT:",
+  choices: {
+    A: "Culture.",
+    B: "Strategy.",
+    C: "Organizational structure.",
+    D: "Information systems."
+  },
+  correct: "D"
+},
+
+{
+  text: "Which of the following is NOT an element of strategic management?",
+  choices: {
+    A: "Formulating cross-functional decisions",
+    B: "Implementing cross-functional decisions",
+    C: "Evaluating cross-functional decisions",
+    D: "Eliminating cross-functional decisions"
+  },
+  correct: "D"
+},
+
+{
+  text: "Which of the following is descriptive of a vision statement?",
+  choices: {
+    A: "Inspirational",
+    B: "Functional",
+    C: "Supportive",
+    D: "Critical"
+  },
+  correct: "A"
+},
+
+{
+  text: "One purpose of a mission statement is to:",
+  choices: {
+    A: "Establish a sense of what the organization hopes to accomplish.",
+    B: "Explain the company's reason for existence.",
+    C: "Support the tactical plans of the organization.",
+    D: "Explicitly enumerate the projects in the company's portfolio."
+  },
+  correct: "B"
+},
+
+{
+  text: "The science of formulating, implementing, and evaluating cross-functional decisions that enable an organization to achieve its objectives is BEST described as:",
+  choices: {
+    A: "Operations management.",
+    B: "Strategic management.",
+    C: "Project management.",
+    D: "Marketing management."
+  },
+  correct: "B"
+},
+
+{
+  text: "Developing a strategy that capitalizes on both internal strengths and external opportunities identified in a TOWS matrix is an example of a:",
+  choices: {
+    A: "Maxi-maxi strategy.",
+    B: "Maxi-mini strategy.",
+    C: "Mini-mini strategy.",
+    D: "Mini-maxi strategy."
+  },
+  correct: "A"
+},
+
+{
+  text: "The management department at the university decides to add a new program in restaurant, hotel, and institutional management and holds focus groups of business leaders and students. These groups can be described as:",
+  choices: {
+    A: "Project leaders.",
+    B: "Project workers.",
+    C: "Stakeholders.",
+    D: "Clients."
+  },
+  correct: "C"
+},
+
+{
+  text: "Which statement about stakeholders is BEST?",
+  choices: {
+    A: "Stakeholders wield considerable power.",
+    B: "Stakeholders can potentially impact project development.",
+    C: "Stakeholders are external to a company.",
+    D: "By definition, clients are not stakeholders."
+  },
+  correct: "B"
+},
+
+{
+  text: "External stakeholders that are external to a project but possess the power to effectively disrupt the project's development are:",
+  choices: {
+    A: "Intervenor groups.",
+    B: "Environmental groups.",
+    C: "Stressor groups.",
+    D: "Special-interest groups."
+  },
+  correct: "A"
+},
+
+{
+  text: "Which of the following statements about clients is BEST?",
+  choices: {
+    A: "Client refers to the entire customer organization.",
+    B: "Clients tend to be concerned with receiving the project as quickly as they can possibly get it.",
+    C: "Client groups tend to have similar agendas.",
+    D: "A single presentation is best when dealing with all client groups."
+  },
+  correct: "B"
+},
+
+{
+  text: "Which of the following is an internal project stakeholder group?",
+  choices: {
+    A: "Clients",
+    B: "Suppliers",
+    C: "Functional managers",
+    D: "Competitors"
+  },
+  correct: "C"
+},
+
+{
+  text: "Which of the following is an external stakeholder group?",
+  choices: {
+    A: "Project team members",
+    B: "Top management",
+    C: "Internal accountants",
+    D: "Environmental groups"
+  },
+  correct: "D"
+},
+
+{
+  text: "The group that provides raw materials or resources that the project team needs to complete the project is:",
+  choices: {
+    A: "Suppliers.",
+    B: "Intervenor groups.",
+    C: "Top management.",
+    D: "Functional managers."
+  },
+  correct: "A"
+},
+
+{
+  text: "The first step in Block's framework of the political process as applied to stakeholder management is to:",
+  choices: {
+    A: "Assess your own capabilities.",
+    B: "Assess the environment.",
+    C: "Identify the goals of the principal actors.",
+    D: "Define the problem."
+  },
+  correct: "B"
+},
+
+{
+  text: "Creating action plans to address the needs of various stakeholder groups is part of which step of Block's framework for stakeholder management?",
+  choices: {
+    A: "Define the problem",
+    B: "Test and refine the solutions",
+    C: "Develop solutions",
+    D: "Identify the goals of the principal actors"
+  },
+  correct: "C"
+},
+
+{
+  text: "Which of the following is NOT an element of organizational structure?",
+  choices: {
+    A: "Well-articulated mission, vision, and value statements",
+    B: "Formal reporting relationships",
+    C: "Grouping together of individuals into departments",
+    D: "Systems designed to ensure effective communication"
+  },
+  correct: "A"
+},
+
+{
+  text: "The assistant to the manager did not report to the assistant manager, only to the manager. This reporting relationship was clearly delineated in the:",
+  choices: {
+    A: "Company culture.",
+    B: "Organizational structure.",
+    C: "Stakeholder analysis.",
+    D: "Company mission statement."
+  },
+  correct: "B"
+},
+
+{
+  text: "Organizational structure identifies the grouping of individuals into:",
+  choices: {
+    A: "Organizations.",
+    B: "Companies.",
+    C: "Silos.",
+    D: "Departments."
+  },
+  correct: "D"
+},
+
+{
+  text: "Individuals are commonly organized into departments for all of the following reasons EXCEPT:",
+  choices: {
+    A: "Seniority.",
+    B: "Function.",
+    C: "Product.",
+    D: "Geography."
+  },
+  correct: "D"
+},
+
+{
+  text: "Span of control refers to:",
+  choices: {
+    A: "The number of departments involved in a project.",
+    B: "The number of days allowed to complete the project.",
+    C: "The number of employees one person supervises.",
+    D: "The number of levels from top to bottom in an organization."
+  },
+  correct: "C"
+},
+
+{
+  text: "The University clusters professors into accounting, management, and economics departments. Employees are grouped by:",
+  choices: {
+    A: "Function.",
+    B: "Geography.",
+    C: "Project.",
+    D: "Product."
+  },
+  correct: "A"
+},
+
+{
+  text: "One thing that organizational structure must include is:",
+  choices: {
+    A: "The design of systems for effective communication.",
+    B: "The standards of performance for all employees.",
+    C: "The expected outcomes for all projects.",
+    D: "The mission and vision statements."
+  },
+  correct: "A"
+},
+
+{
+  text: "Which statement about organization for project management is BEST?",
+  choices: {
+    A: "The overall structure specifies how team members communicate with the project manager.",
+    B: "The internal project team structure specifies arrangement of all units participating in the project.",
+    C: "Two distinct organizational structures operate simultaneously: organizational and project team structure.",
+    D: "All statements are correct."
+  },
+  correct: "B"
+},
+
+{
+  text: "Probably the most common type of organizational structure today is:",
+  choices: {
+    A: "Project.",
+    B: "Functional.",
+    C: "Matrix.",
+    D: "Organic."
+  },
+  correct: "B"
+},
+
+{
+  text: "Companies structured by grouping people performing similar activities into departments are:",
+  choices: {
+    A: "Project organizations.",
+    B: "Functional organizations.",
+    C: "Matrix organizations.",
+    D: "Departmental organizations."
+  },
+  correct: "B"
+},
+
+{
+  text: "Programmers must latch onto new teams after each project or lose employment. This structure is BEST classified as:",
+  choices: {
+    A: "Functional organization.",
+    B: "Matrix organization.",
+    C: "Project organization.",
+    D: "Flexible organization."
+  },
+  correct: "C"
+},
+
+{
+  text: "An employee evaluated by both line manager and project managers equally is employed by a:",
+  choices: {
+    A: "Functional organization.",
+    B: "Project organization.",
+    C: "Cross-functional organization.",
+    D: "Matrix organization."
+  },
+  correct: "D"
+},
+
+{
+  text: "A functional organization structure is a weakness for project management because:",
+  choices: {
+    A: "In-depth knowledge development is enabled.",
+    B: "No disruption to firm design is needed.",
+    C: "Priorities among functional departments may compete.",
+    D: "Standard career paths are enabled."
+  },
+  correct: "C"
+},
+
+{
+  text: "The tendency of employees to focus only on their own department's concerns is known as:",
+  choices: {
+    A: "Layering.",
+    B: "Myopia.",
+    C: "Nepotism.",
+    D: "Siloing."
+  },
+  correct: "D"
+},
+
+{
+  text: "The functional structure is well-suited when:",
+  choices: {
+    A: "There are low levels of external uncertainty.",
+    B: "There is high instability in the environment.",
+    C: "Project coordination is assigned to the lowest levels.",
+    D: "Rapid response to external opportunities is required."
+  },
+  correct: "A"
+},
+
+{
+  text: "In general, the poorest organizational structure for managing projects is the:",
+  choices: {
+    A: "Matrix structure.",
+    B: "Functional structure.",
+    C: "Project structure.",
+    D: "Process structure."
+  },
+  correct: "B"
+},
+
+{
+  text: "All major decisions and authority are under the control of the project manager in a:",
+  choices: {
+    A: "Matrix structure.",
+    B: "Functional structure.",
+    C: "Project structure.",
+    D: "Process structure."
+  },
+  correct: "C"
+},
+
+{
+  text: "A project structure is strong because it:",
+  choices: {
+    A: "Creates project management experts.",
+    B: "Maintains pooled intellectual capital.",
+    C: "Assuages unemployment fears after project completion.",
+    D: "Fosters loyalty to the overall organization."
+  },
+  correct: "A"
+},
+
+{
+  text: "Staffing fluctuations are most likely in organizations that are:",
+  choices: {
+    A: "Functionally structured.",
+    B: "Project structured.",
+    C: "Matrix structured.",
+    D: "Process structured."
+  },
+  correct: "B"
+},
+
+{
+  text: "A dual hierarchy is the salient feature of a:",
+  choices: {
+    A: "Project structure.",
+    B: "Matrix structure.",
+    C: "Functional structure.",
+    D: "Bi-modal structure."
+  },
+  correct: "B"
+},
+
+{
+  text: "The project manager controls most activities and resources in a:",
+  choices: {
+    A: "Strong matrix.",
+    B: "Weak matrix.",
+    C: "Dual matrix.",
+    D: "Primal matrix."
+  },
+  correct: "A"
+},
+
+{
+  text: "When functional managers override project assignments, the structure is a:",
+  choices: {
+    A: "Strong matrix.",
+    B: "Weak matrix.",
+    C: "Project organization.",
+    D: "Chevre organization."
+  },
+  correct: "B"
+},
+
+{
+  text: "A major weakness of a matrix structure occurs when:",
+  choices: {
+    A: "The environment is dynamic.",
+    B: "Resources are scarce and shared.",
+    C: "Too many coordination meetings are required.",
+    D: "Project and functional efficiency are equally important."
+  },
+  correct: "C"
+},
+
+{
+  text: "A matrix organization has an advantage because:",
+  choices: {
+    A: "Dual hierarchies mean two bosses.",
+    B: "Much time is spent negotiating resources.",
+    C: "Workers reconcile competing demands.",
+    D: "Project importance is enhanced with authority equal to functions."
+  },
+  correct: "D"
+},
+
+{
+  text: "Creating a fully dedicated project organization is called:",
+  choices: {
+    A: "Heavyweight project organization.",
+    B: "Matrix organization.",
+    C: "Benevolent society.",
+    D: "Leveraged benefits."
+  },
+  correct: "A"
+},
+
+{
+  text: "Larson and Gobeli found new product development projects are most effective in a:",
+  choices: {
+    A: "Project matrix.",
+    B: "Project organization.",
+    C: "Balanced matrix.",
+    D: "Functional matrix."
+  },
+  correct: "B"
+},
+
+{
+  text: "Larson and Gobeli found construction projects are most effective in a:",
+  choices: {
+    A: "Project organization.",
+    B: "Balanced matrix.",
+    C: "Project matrix.",
+    D: "Functional matrix."
+  },
+  correct: "C"
+},
+
+{
+  text: "Both new product development and construction projects are least effective in a:",
+  choices: {
+    A: "Project matrix.",
+    B: "Project organization.",
+    C: "Balanced matrix.",
+    D: "Functional organization."
+  },
+  correct: "D"
+},
+
+{
+  text: "Centralized units that oversee or improve project management are called:",
+  choices: {
+    A: "Project management offices.",
+    B: "PERT units.",
+    C: "Tiger teams.",
+    D: "Central clearinghouses."
+  },
+  correct: "A"
+},
+
+{
+  text: "A PMO is NOT used:",
+  choices: {
+    A: "As a resource center.",
+    B: "As a documentation repository.",
+    C: "To replace the project manager.",
+    D: "To improve project management practices."
+  },
+  correct: "C"
+},
+
+{
+  text: "A typical PMO can assist with:",
+  choices: {
+    A: "Composing culture documents.",
+    B: "Establishing structure.",
+    C: "Crafting mission statements.",
+    D: "Resource allocation."
+  },
+  correct: "D"
+},
+
+{
+  text: "A typical PMO can assist with:",
+  choices: {
+    A: "Activity scheduling.",
+    B: "Establishing structure.",
+    C: "Crafting mission statements.",
+    D: "Day-to-day process improvement."
+  },
+  correct: "A"
+},
+
+{
+  text: "The PMO used as a tracking and monitoring device operates under the:",
+  choices: {
+    A: "Control tower model.",
+    B: "Resource pool model.",
+    C: "Weather station model.",
+    D: "Radar model."
+  },
+  correct: "C"
+},
+
+{
+  text: "The PMO used to protect and support project management skills operates under the:",
+  choices: {
+    A: "Resource pool model.",
+    B: "Weather station model.",
+    C: "Control tower model.",
+    D: "Project model."
+  },
+  correct: "C"
+},
+
+{
+  text: "The PMO that provides skilled project professionals as needed operates under the:",
+  choices: {
+    A: "Control tower model.",
+    B: "Cadre model.",
+    C: "Weather station model.",
+    D: "Resource pool model."
+  },
+  correct: "D"
+},
+{
+  text: "The weather station model performs the invaluable function of:",
+  choices: {
+    A: "Keeping an eye on project status without influencing the project.",
+    B: "Establishing standards for managing projects.",
+    C: "Enforcing adherence to accepted protocols.",
+    D: "Improving project management procedures."
+  },
+  correct: "A"
+},
+
+{
+  text: "The greatest advantage of a PMO is that:",
+  choices: {
+    A: "It is another layer of oversight.",
+    B: "It helps develop project management skills.",
+    C: "It serves as a communication bottleneck.",
+    D: "All project management skills are centralized."
+  },
+  correct: "B"
+},
+
+{
+  text: "A PMO requiring compliance with standards and procedures is best described as a ______ form of PMO.",
+  choices: {
+    A: "Directive",
+    B: "Controlling",
+    C: "Supportive",
+    D: "Authoritative"
+  },
+  correct: "B"
+},
+
+{
+  text: "The ______ form of PMO has a high level of control in managing organizational projects.",
+  choices: {
+    A: "Directive",
+    B: "Controlling",
+    C: "Supportive",
+    D: "Authoritative"
+  },
+  correct: "A"
+},
+
+{
+  text: "The solution to internal and external problems that is taught to new members as the correct way to perceive and think is known as:",
+  choices: {
+    A: "Groupthink.",
+    B: "Socialization.",
+    C: "Organizational culture.",
+    D: "A frame of reference."
+  },
+  correct: "C"
+},
+
+{
+  text: "Which statement about culture is BEST?",
+  choices: {
+    A: "Rules of behavior are formally written.",
+    B: "Rules are common across entire organization.",
+    C: "Rules may be accepted or rejected by new employees.",
+    D: "The conversion process can influence culture."
+  },
+  correct: "D"
+},
+
+{
+  text: "The tale of Professor Foster and his strict grading primarily reflects culture shaped by:",
+  choices: {
+    A: "Critical incident.",
+    B: "Reward system.",
+    C: "Rules and procedures.",
+    D: "Environment."
+  },
+  correct: "A"
+},
+
+{
+  text: "A department focused heavily on technology is influenced most by:",
+  choices: {
+    A: "The environment.",
+    B: "Technology.",
+    C: "Geographical location.",
+    D: "Critical incidents."
+  },
+  correct: "B"
+},
+
+{
+  text: "Southwest Airlines' culture influenced by Herb Kelleher reflects the impact of:",
+  choices: {
+    A: "Reward systems.",
+    B: "Rules and procedures.",
+    C: "Key organizational members.",
+    D: "Environment."
+  },
+  correct: "C"
+},
+
+{
+  text: "Differences in Post Office lunch policies reflect culture driven by:",
+  choices: {
+    A: "Reward systems.",
+    B: "Key organizational members.",
+    C: "Critical incidents.",
+    D: "Geographical location."
+  },
+  correct: "D"
+},
+
+{
+  text: "Submitting grades within 10 hours reflects culture influenced by:",
+  choices: {
+    A: "Reward systems.",
+    B: "Rules and procedures.",
+    C: "Key organizational members.",
+    D: "Environment."
+  },
+  correct: "B"
+},
+
+{
+  text: "Organizational culture affects project management by influencing:",
+  choices: {
+    A: "Environmental effects.",
+    B: "Project cost location.",
+    C: "Resource levels.",
+    D: "Department interaction."
+  },
+  correct: "D"
+},
+
+{
+  text: "Which does NOT constitute an impact of organizational culture on project management?",
+  choices: {
+    A: "Department interaction.",
+    B: "Trust among team members.",
+    C: "How customers perceive mission and vision.",
+    D: "Employee commitment."
+  },
+  correct: "C"
+},
+
+{
+  text: "Continuing to invest in a failing project despite expected failure is known as:",
+  choices: {
+    A: "Vanishing horizon.",
+    B: "Pareto principle.",
+    C: "Escalation of commitment.",
+    D: "Negative outcome disposition."
+  },
+  correct: "C"
+},
+
+{
+  text: "Which is NOT considered a critical contextual factor in project management?",
+  choices: {
+    A: "Organizational strategy.",
+    B: "Organizational function.",
+    C: "Organizational structure.",
+    D: "Organizational culture."
+  },
+  correct: "B"
+}
+
+
+
+];
+
+const app = document.getElementById("app");
+
+function createQuestion(q, index) {
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("div");
+  title.className = "q";
+  title.textContent = (index+1) + ") " + q.text;
+
+  card.appendChild(title);
+
+  for (let letter of ["A","B","C","D"]) {
+
+    const btn = document.createElement("button");
+    btn.innerHTML = "<b>" + letter + ")</b> " + q.choices[letter];
+
+    btn.onclick = function() {
+
+      // disable all buttons
+      card.querySelectorAll("button").forEach(b => b.disabled = true);
+
+      if (letter === q.correct) {
+        btn.classList.add("correct");
+        showFeedback("✅ Correct!", card);
+      } else {
+        btn.classList.add("wrong");
+        showFeedback("❌ Wrong! Correct answer is: " + q.correct, card);
+
+        // highlight correct one
+        card.querySelectorAll("button").forEach(b => {
+          if (b.innerHTML.startsWith("<b>" + q.correct))
+            b.classList.add("correct");
+        });
+      }
+    };
+
+    card.appendChild(btn);
+  }
+
+  app.appendChild(card);
+}
+
+function showFeedback(text, card) {
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  fb.textContent = text;
+  card.appendChild(fb);
+}
+
+QUESTIONS.forEach(createQuestion);
+
+</script>
+
+</body>
+</html>
